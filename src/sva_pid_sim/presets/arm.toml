@@ -1,0 +1,42 @@
+# Single-jointed arm preset. All units are SI: radians, seconds, volts.
+# Angle 0 = horizontal, positive = up. Gains use WPILib units (ArmFeedforward needs radians).
+name = "Arm - 1x Kraken X60, 60:1"
+
+[motor]
+model = "Kraken X60"
+count = 1
+current_limit = 60.0      # A per motor (stator). 0 turns the limit off.
+
+[mechanism]
+type = "arm"
+gearing = 60.0            # motor rotations per arm rotation
+friction = 1.0            # N*m at the pivot
+mass = 4.0                # kg
+length = 0.6              # m, pivot to tip (center of mass assumed at half)
+min_angle = -0.349066     # rad (-20 deg), hard stop
+max_angle = 1.919862      # rad (110 deg), hard stop
+
+[gains]
+kS = 0.03                 # V
+kG = 0.33                 # V (multiplied by cos(angle))
+kV = 1.13                 # V per (rad/s)
+kA = 0.013                # V per (rad/s^2)
+kP = 30.0                 # V per rad
+kI = 0.0
+kD = 0.2                  # V per (rad/s)
+
+[scenario]
+start = -0.174533         # rad (-10 deg, stowed)
+goal = 1.570796           # rad (90 deg, straight up)
+duration = 2.0            # s
+max_velocity = 4.0        # rad/s
+max_acceleration = 12.0   # rad/s^2
+tolerance = 0.017453      # rad (1 deg)
+control_period = 0.02     # s
+
+[faults]
+supply_voltage = 12.0
+sensor_noise = 0.0        # rad
+dropout_duration = 0.0
+dropout_timeout = 0.1
+seed = 0

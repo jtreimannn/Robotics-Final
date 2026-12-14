@@ -1,0 +1,42 @@
+# Elevator preset. All units are SI: meters, seconds, volts.
+# Gains use WPILib units (ElevatorFeedforward + ProfiledPIDController).
+name = "Elevator - 2x Kraken X60, 12:1"
+
+[motor]
+model = "Kraken X60"
+count = 2
+current_limit = 80.0      # A per motor (stator). 0 turns the limit off.
+
+[mechanism]
+type = "elevator"
+gearing = 12.0            # motor rotations per drum rotation
+friction = 15.0           # N of sliding friction at the carriage
+mass = 9.0                # kg, carriage + game piece
+drum_radius = 0.0254      # m (1 in sprocket pitch radius)
+min_height = 0.0          # m, hard stop
+max_height = 1.4          # m, hard stop
+
+[gains]
+kS = 0.03                 # V
+kG = 0.16                 # V
+kV = 8.9                  # V per (m/s)
+kA = 0.016                # V per (m/s^2)
+kP = 40.0                 # V per m
+kI = 0.0
+kD = 0.5                  # V per (m/s)
+
+[scenario]
+start = 0.0               # m
+goal = 1.0                # m
+duration = 2.5            # s
+max_velocity = 1.0        # m/s (motion profile cruise speed)
+max_acceleration = 4.0    # m/s^2
+tolerance = 0.01          # m: "at setpoint" means within 1 cm
+control_period = 0.02     # s: 0.02 = roboRIO loop, 0.001 = TalonFX onboard
+
+[faults]
+supply_voltage = 12.0     # V
+sensor_noise = 0.0        # m (standard deviation)
+dropout_duration = 0.0    # s (add dropout_start = 0.5 to simulate an encoder dropout)
+dropout_timeout = 0.1     # s before falling back to feedforward only
+seed = 0
