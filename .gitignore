@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Environment (recreate with `uv sync`)
+.venv/
+
+# Local outputs from the CLI / dashboard downloads
+*.csv
+*_tuned.toml
+
+# Streamlit secrets (never commit). The config.toml in .streamlit/ IS committed.
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.ruff_cache/

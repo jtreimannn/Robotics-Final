@@ -1,0 +1,28 @@
+[project]
+name = "sva-pid-sim"
+version = "1.0.0"
+description = "FRC SVA-PID physics simulator and tuning dashboard for MorTorq (Team 1515)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "altair>=5.2",
+    "streamlit>=1.40",
+    "tomli-w>=1.0",
+]
+
+[project.scripts]
+sva-sim = "sva_pid_sim.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
