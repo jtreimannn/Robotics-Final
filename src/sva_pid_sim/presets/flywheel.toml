@@ -1,0 +1,37 @@
+# Shooter flywheel preset. Controlled on VELOCITY in rad/s (the dashboard shows RPM).
+# Gains use WPILib units (SimpleMotorFeedforward + PIDController on rad/s).
+name = "Shooter flywheel - 2x Kraken X60, 1:1"
+
+[motor]
+model = "Kraken X60"
+count = 2
+current_limit = 80.0      # A per motor (stator). 0 turns the limit off.
+
+[mechanism]
+type = "flywheel"
+gearing = 1.0             # motor rotations per wheel rotation
+friction = 0.05           # N*m bearing/belt drag
+moi = 0.004               # kg*m^2, everything that spins with the wheel
+
+[gains]
+kS = 0.04                 # V
+kG = 0.0                  # unused for flywheels
+kV = 0.0188               # V per (rad/s)
+kA = 0.0034               # V per (rad/s^2)
+kP = 0.1                  # V per (rad/s) of speed error
+kI = 0.0
+kD = 0.0
+
+[scenario]
+start = 0.0               # rad/s (spinning up from rest)
+goal = 418.879            # rad/s (4000 RPM)
+duration = 1.5            # s
+tolerance = 5.236         # rad/s (50 RPM)
+control_period = 0.02     # s
+
+[faults]
+supply_voltage = 12.0
+sensor_noise = 0.0        # rad/s
+dropout_duration = 0.0
+dropout_timeout = 0.1
+seed = 0
