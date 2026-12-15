@@ -31,22 +31,40 @@ things go wrong at competition.
 ## Setup
 
 You need **git** and **[uv](https://docs.astral.sh/uv/)** (uv installs the right Python for you).
+Type each command into a terminal (**PowerShell** on Windows, **Terminal** on Mac) and press Enter.
 
-1. Install uv (one time):
-   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+1. Install git and uv (one time). Close and reopen the terminal afterwards.
+   - Windows (PowerShell): `winget install --id Git.Git -e --source winget`, then
+     `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (git comes with macOS developer tools)
 2. Get the code and install the pinned dependencies:
    ```bash
-   git clone <this repo's URL>
-   cd <repo folder>
+   git clone https://github.com/jtreimannn/Robotics-Final.git
+   cd Robotics-Final
    uv sync
    ```
    > Do `uv sync` **before** the event while you have internet. After that, nothing needs a connection.
-3. Start the dashboard:
+3. Check that everything works:
+   ```bash
+   uv run pytest                  # should end with "99 passed"
+   uv run sva-sim --all --check   # should print three [PASS] lines
+   ```
+4. Start the dashboard:
    ```bash
    uv run streamlit run src/sva_pid_sim/dashboard.py
    ```
    It opens in your browser at http://localhost:8501. Stop it with `Ctrl+C` in the terminal.
+
+### Troubleshooting (found while setting this up on a Windows laptop)
+
+| What you see | What to do |
+|---|---|
+| `uv` or `git` "is not recognized" | The terminal was opened before the install finished. Close it and open a new one. |
+| `No pyproject.toml found` | You're in the wrong folder. `cd` into the folder that contains `pyproject.toml`. On Windows, "Extract All" on a zip often makes a folder inside a folder; use the inner one. |
+| Streamlit asks for `Email:` the first time | Just press **Enter** (don't type anything). It only asks once. |
+| Windows asks to let Python through the firewall | You can click **Cancel**; the dashboard still works on your own laptop. |
+| PowerShell seems frozen and its title says **"Select"** | A click put it in selection mode, which pauses it. Press **Esc**. |
+| A command does nothing because the dashboard is still running | Press `Ctrl+C` first; you're ready when the line starts with `PS C:\...>` again. |
 
 ## Using the dashboard
 
