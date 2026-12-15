@@ -21,8 +21,7 @@ set up.
 
 ## Entry 1 (2026-12-13): Building the simulator and the dashboard
 
-**What I asked for:** "Create a dashboard for my robotics project." I gave it the final-project rubric
-and a screenshot of a reference repo whose layout I wanted to follow (`src/`, `tests/`,
+I asked it to help me create a dashboard and it gave me various prompts using the grading rubric I modeled the dashboard and created a new FRC SVA-PID Physics Simulator (`src/`, `tests/`,
 `pyproject.toml`, `uv.lock`, `README.md`, `DESIGN.md`, `AI_LOG.md`).
 
 **What it produced:**
