@@ -1,0 +1,7 @@
+# Keep the dashboard fully offline: no usage stats sent anywhere.
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hide Streamlit's developer menu (Deploy button etc.); teammates only need the app.
+toolbarMode = "viewer"
