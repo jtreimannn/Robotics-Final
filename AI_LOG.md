@@ -21,8 +21,10 @@ set up.
 
 ## Entry 1 (2026-12-13): Building the simulator and the dashboard
 
-I asked it to help me create a dashboard and it gave me various prompts using the grading rubric I modeled the dashboard and created a new FRC SVA-PID Physics Simulator (`src/`, `tests/`,
-`pyproject.toml`, `uv.lock`, `README.md`, `DESIGN.md`, `AI_LOG.md`).
+**What I asked for:** I asked it to help me create a dashboard, and it gave me various prompts using
+the grading rubric. I modeled the dashboard on them and created a new FRC SVA-PID Physics Simulator,
+laid out like a reference repo I had a screenshot of (`src/`, `tests/`, `pyproject.toml`, `uv.lock`,
+`README.md`, `DESIGN.md`, `AI_LOG.md`).
 
 **What it produced:**
 - the `sva_pid_sim` package: motor model with WPILib's constants, elevator/arm/flywheel physics,
@@ -213,7 +215,9 @@ All 99 passed, and the `_ssock` warning was gone.
 
 **Step 5: Stopped it from happening again.** This slipped through because CI only ran on Linux. I
 ran `uv run python update_ci.py` in PowerShell, which changed the GitHub Actions workflow to test on
-both operating systems:
+both operating systems. (`update_ci.py` was a one-time helper Claude put in my project folder, because
+it couldn't edit the `.github` folder on my laptop remotely. It deleted itself after running, which
+is why it isn't in the repo.) The new setting:
 
 ```yaml
 strategy:
