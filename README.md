@@ -123,4 +123,4 @@ tests/            pytest suite
 - **[DESIGN.md](DESIGN.md)**: the problem, approaches considered, why this one, known limitations
 - **[TESTING.md](TESTING.md)**: how to verify it works
 - **[AI_LOG.md](AI_LOG.md)**: how AI tools were used
-- **Demo video:** _add the link here before submitting_
+- **Demo video:** [docs/demo.mp4](docs/demo.mp4) (4 min 54 s). If it doesn't play in the browser, use the download button on that page.
